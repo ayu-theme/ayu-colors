@@ -18,11 +18,13 @@ A value is a hex color or a reference, followed by optional space-separated modi
 - `$syntax.markup`, `$palette.orange.l3`: a reference to another color by path. Circular references are an error.
 - The `palette` section generates `l1`…`l5` lightness steps per hue across the `range` of OKLCH lightness. A hue can override its range with `R<min>:<max>`.
 
-Modifiers are applied left to right. Without a sign they set a value; with `+` or `-` they shift it.
+Modifiers are applied left to right. Without a sign they set a value, except alpha, which they scale; `=` always sets, and `+` or `-` shift it.
+
+Alpha scales by default so that a color derived from a translucent one stays a fraction of it: text colors are translucent so they blend over any surface, and `$ui.fg A0.5` composites like half of `ui.fg` wherever it lands.
 
 | Modifier | Meaning |
 |---|---|
-| `A0.25` | alpha |
+| `A0.5`, `=A0.25` | alpha: scale by 0.5, set to 0.25 |
 | `L0.6`, `-L0.1` | OKLCH lightness, 0–1 |
 | `C0.5`, `+C0.1` | chroma relative to the most saturated in-gamut color at that lightness and hue, 0–1 |
 

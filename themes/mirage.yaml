@@ -51,12 +51,12 @@ surface:
   lift: "242936"
   over: FFFFFF
 editor:
-  fg: CCCAC2
+  fg: FEFAEC A0.77
   bg: $surface.lift
   line: 1A1F29
   selection:
     active: 409FFF A0.25
-    inactive: $editor.selection.active A0.13
+    inactive: $editor.selection.active =A0.13
   findMatch:
     active: "736950"
     inactive: $editor.findMatch.active A0.4
@@ -67,7 +67,7 @@ editor:
     active: $ui.fg A0.44
     normal: $ui.fg A0.23
 ui:
-  fg: 707A8C
+  fg: D3E3FC A0.45
   bg: $surface.base
   line: 171B24
   selection:
@@ -78,7 +78,7 @@ ui:
     shadow: 000000 A0.2
   popup:
     bg: 1C212C
-    shadow: $ui.panel.shadow A0.3
+    shadow: $ui.panel.shadow =A0.3
 common:
   accent:
     tint: FFCC66

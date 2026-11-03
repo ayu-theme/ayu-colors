@@ -63,12 +63,12 @@ surface:
   lift: FCFCFC
   over: FFFFFF
 editor:
-  fg: 5C6166
+  fg: 020A12 A0.64
   bg: $surface.lift
   line: $ui.fg A0.1
   selection:
     active: 035BD6 A0.15
-    inactive: $editor.selection.active A0.07
+    inactive: $editor.selection.active =A0.07
   findMatch:
     active: FFE294
     inactive: $editor.findMatch.active A0.5
@@ -79,18 +79,18 @@ editor:
     active: $ui.fg A0.35
     normal: $ui.fg A0.18
 ui:
-  fg: 828E9F
+  fg: 021A3C A0.48
   bg: $surface.base
   line: 6B7D8F A0.12
   selection:
-    active: $ui.line A0.14
+    active: $ui.line =A0.14
     normal: $ui.line
   panel:
     bg: FAFAFA
-    shadow: $ui.line A0.07
+    shadow: $ui.line =A0.07
   popup:
     bg: FFFFFF
-    shadow: $ui.line A0.1
+    shadow: $ui.line =A0.1
 common:
   accent:
     tint: F29718

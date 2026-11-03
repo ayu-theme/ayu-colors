@@ -36,7 +36,8 @@ export function ModifierEditor({ modifiers, onChange }: ModifierEditorProps) {
 
   const isRelative = (type: ModifierType): boolean => {
     const mod = getModifier(type)
-    return mod ? mod.op !== '' : false
+    if (!mod) return false
+    return type === 'A' ? mod.op !== '=' : mod.op !== '' && mod.op !== '='
   }
 
   const getSignedValue = (type: ModifierType): number => {
@@ -65,7 +66,9 @@ export function ModifierEditor({ modifiers, onChange }: ModifierEditorProps) {
     const mod = getModifier(type)
     if (!mod) return
     const newMods = modifiers.filter(m => m.type !== type)
-    if (mod.op === '') {
+    if (type === 'A') {
+      newMods.push({ op: mod.op === '=' ? '' : '=', type, value: mod.value })
+    } else if (mod.op === '' || mod.op === '=') {
       newMods.push({ op: '+', type, value: 0 })
     } else {
       const previousValue = getPreviousModifierValue(type, max)
@@ -79,7 +82,9 @@ export function ModifierEditor({ modifiers, onChange }: ModifierEditorProps) {
     savePreviousModifierValue(type, Math.abs(signedValue))
 
     const newMods = modifiers.filter(m => m.type !== type)
-    if (relative) {
+    if (type === 'A') {
+      newMods.push({ op: relative ? '' : '=', type, value: signedValue })
+    } else if (relative) {
       const op = signedValue >= 0 ? '+' : '-'
       newMods.push({ op, type, value: Math.abs(signedValue) })
     } else {
@@ -95,8 +100,9 @@ export function ModifierEditor({ modifiers, onChange }: ModifierEditorProps) {
         const enabled = isEnabled(type)
         const relative = isRelative(type)
         const mod = getModifier(type)
-        const value = relative ? getSignedValue(type) : (mod?.value ?? max / 2)
-        const sliderMin = relative ? -max : 0
+        const signed = relative && type !== 'A'
+        const value = signed ? getSignedValue(type) : (mod?.value ?? max / 2)
+        const sliderMin = signed ? -max : 0
         const sliderMax = max
 
         return (
@@ -114,8 +120,8 @@ export function ModifierEditor({ modifiers, onChange }: ModifierEditorProps) {
                 <Toggle
                   value={relative ? 'rel' : 'abs'}
                   options={[
-                    { value: 'abs', label: 'Abs' },
-                    { value: 'rel', label: 'Rel' },
+                    { value: 'abs', label: type === 'A' ? 'Set' : 'Abs' },
+                    { value: 'rel', label: type === 'A' ? 'Scale' : 'Rel' },
                   ]}
                   onChange={v => toggleRelative(type, max)}
                   size="sm"

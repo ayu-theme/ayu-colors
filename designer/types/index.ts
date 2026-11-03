@@ -1,5 +1,5 @@
 export interface Modifier {
-  op: '' | '+' | '-'
+  op: '' | '=' | '+' | '-'
   type: 'A' | 'L' | 'C'
   value: number
 }

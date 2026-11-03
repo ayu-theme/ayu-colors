@@ -51,7 +51,7 @@ surface:
   lift: 10141C
   over: FFFFFF
 editor:
-  fg: BFBDB6
+  fg: FCF8EC A0.74
   bg: $surface.lift
   line: 161A24
   selection:
@@ -67,12 +67,12 @@ editor:
     active: $ui.fg A0.63
     normal: $ui.fg A0.26
 ui:
-  fg: 5A6378
+  fg: C4D6FE A0.42
   bg: $surface.base
   line: 1B1F29
   selection:
     active: 475266 A0.25
-    normal: $ui.selection.active A0.2
+    normal: $ui.selection.active =A0.2
   panel:
     bg: "141821"
     shadow: 000000 A0.5

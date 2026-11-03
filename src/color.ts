@@ -119,9 +119,13 @@ export class Color {
 
   // --- Manipulation ---
 
-  alpha(value: number): Color {
+  alpha(factor: number): Color {
+    return this.setAlpha(this._alpha * factor)
+  }
+
+  setAlpha(value: number): Color {
     const c = this._clone()
-    c._alpha = value
+    c._alpha = Math.max(0, Math.min(1, value))
     return c
   }
 

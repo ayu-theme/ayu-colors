@@ -65,14 +65,14 @@ export function formatHexWithAlpha(hex: string, alpha: number): string {
   return base + alphaHex
 }
 
-const MODIFIER_PATTERN = /^([+-]?)([ALC])(\d*\.?\d+)$/
+const MODIFIER_PATTERN = /^([=+-]?)([ALC])(\d*\.?\d+)$/
 
 export function parseModifiers(tokens: string[]): Modifier[] {
   return tokens.map(token => {
     const match = token.match(MODIFIER_PATTERN)
     if (!match) return null
     return {
-      op: (match[1] || '') as '' | '+' | '-',
+      op: (match[1] || '') as Modifier['op'],
       type: match[2] as 'A' | 'L' | 'C',
       value: parseFloat(match[3]),
     }
@@ -106,15 +106,16 @@ export function applyModifiers(hex: string, modifiers: Modifier[]): string {
 
   for (const { op, type, value } of modifiers) {
     if (type === 'A') {
-      if (op === '') alpha = value
+      if (op === '') alpha = Math.min(1, alpha * value)
+      else if (op === '=') alpha = value
       else if (op === '+') alpha = Math.min(1, alpha + value)
       else alpha = Math.max(0, alpha - value)
     } else if (type === 'L') {
-      if (op === '') l = value
+      if (op === '' || op === '=') l = value
       else if (op === '+') l = Math.min(1, l + value)
       else l = Math.max(0, l - value)
     } else {
-      if (op === '') c = value
+      if (op === '' || op === '=') c = value
       else if (op === '+') c = c + value
       else c = Math.max(0, c - value)
     }

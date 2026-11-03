@@ -21,7 +21,7 @@ interface PaletteConfig {
 }
 
 interface Modifier {
-  op: '' | '+' | '-'
+  op: '' | '=' | '+' | '-'
   type: 'A' | 'L' | 'C'
   value: number
 }
@@ -40,7 +40,7 @@ interface ParsedHex {
 
 type ParsedValue = ParsedHex | ParsedRef
 
-const MODIFIER_PATTERN = /^([+-]?)([ALC])(\d*\.?\d+)$/
+const MODIFIER_PATTERN = /^([=+-]?)([ALC])(\d*\.?\d+)$/
 const RANGE_PATTERN = /^R(\d*\.?\d+):(\d*\.?\d+)$/
 
 interface PaletteColorValue {
@@ -71,7 +71,7 @@ function parseModifiers(tokens: string[]): Modifier[] {
       throw new Error(`Invalid modifier: ${token}`)
     }
     return {
-      op: (match[1] || '') as '' | '+' | '-',
+      op: (match[1] || '') as '' | '=' | '+' | '-',
       type: match[2] as 'A' | 'L' | 'C',
       value: parseFloat(match[3]),
     }
@@ -107,13 +107,15 @@ function applyModifiers(color: Color, modifiers: Modifier[]): Color {
     if (type === 'A') {
       if (op === '') {
         result = result.alpha(value)
+      } else if (op === '=') {
+        result = result.setAlpha(value)
       } else if (op === '+') {
-        result = result.alpha(result.getAlpha() + value)
+        result = result.setAlpha(result.getAlpha() + value)
       } else {
-        result = result.alpha(result.getAlpha() - value)
+        result = result.setAlpha(result.getAlpha() - value)
       }
     } else if (type === 'L') {
-      if (op === '') {
+      if (op === '' || op === '=') {
         result = result.setL(value)
       } else if (op === '+') {
         result = result.deltaL(value)
@@ -121,7 +123,7 @@ function applyModifiers(color: Color, modifiers: Modifier[]): Color {
         result = result.deltaL(-value)
       }
     } else {
-      if (op === '') {
+      if (op === '' || op === '=') {
         result = result.setC(value)
       } else if (op === '+') {
         result = result.deltaC(value)

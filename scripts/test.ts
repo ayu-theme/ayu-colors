@@ -105,15 +105,32 @@ modified: "$base -L0.1 A0.5"
   })
 
   await t.test('references inherit deferred modifiers', () => {
-    const scheme = parseColors<{ comment: Color; absolute: Color; relative: Color }>(`
+    const scheme = parseColors<{ comment: Color; scaled: Color; set: Color; relative: Color }>(`
 comment: "99ADBF A0.5"
-absolute: "$comment A0.3"
+scaled: "$comment A0.3"
+set: "$comment =A0.3"
 relative: "$comment +A0.2"
 `)
-    // absolute: A0.3 replaces the inherited A0.5
-    assert.strictEqual(scheme.absolute.rgba()[3], 0.3)
+    assert.strictEqual(scheme.scaled.rgba()[3], 0.15)
+    assert.strictEqual(scheme.set.rgba()[3], 0.3)
     // relative: +A0.2 adds to inherited 0.5 = 0.7
     assert.strictEqual(scheme.relative.rgba()[3], 0.7)
+  })
+
+  await t.test('A scales a translucent color so it composites like a fraction of it', () => {
+    const scheme = parseColors<{ fg: Color; faded: Color }>(`
+fg: "000000 A0.6"
+faded: "$fg A0.5"
+`)
+    assert.strictEqual(scheme.faded.rgba()[3], 0.3)
+  })
+
+  await t.test('=L and =C set like their unsigned forms', () => {
+    const scheme = parseColors<{ a: Color; b: Color }>(`
+a: "39BAE6 L0.5 C0.3"
+b: "39BAE6 =L0.5 =C0.3"
+`)
+    assert.strictEqual(scheme.a.hex(), scheme.b.hex())
   })
 
   await t.test('detects circular references', () => {
